@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html><head><style id="qw-theme">:root {
+  --color-bg: #faf9fc;
+  --color-text: #1a1a1a;
+  --color-navbar-bg: #f9f9fb;
+  --color-bg-chat-view: #fcfcfd;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f9fafb;
+  --color-bg-hover: #f3f4f6;
+  --color-surface: #f9fafb;
+  --color-surface-hover: #f3f4f6;
+  --color-surface-active: #e5e7eb;
+  --color-border: rgba(0, 0, 0, .12);
+  --color-border-light: rgba(0, 0, 0, .06);
+  --color-border-strong: #d1d5db;
+  --color-primary: #4200db;
+  --color-primary-dark: #35009e;
+  --color-primary-light: #8575ff;
+  --color-primary-bg: #e8e6ff;
+  --color-primary-hover-border: #35009e;
+  --color-nav-icon-active: #4200db;
+  --color-nav-hover-border: #4200db;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent);
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent);
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent);
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent);
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent);
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent);
+  --color-focus-ring: color-mix(in srgb, #4200db 50%, transparent);
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent);
+  --color-accent: #4200db;
+  --color-accent-foreground: #4200db;
+  --color-accent-dark: #35009e;
+  --color-accent-light: #e8e6ff;
+  --color-accent-inverse: #ffffff;
+  --color-link: #4200db;
+  --color-primary-gradient-end: #e8e6ff;
+  --color-primary-bg-solid: #e8e6ff;
+  --color-user-bubble: #F3F3F7;
+  --color-text-secondary: #5e5e5e;
+  --color-text-tertiary: #656871;
+  --color-text-muted: #9ca3af;
+  --color-text-on-primary: #ffffff;
+  --color-success: #00802f;
+  --color-success-dark: #00471e;
+  --color-success-light: #d9ffd6;
+  --color-success-hover: #005c26;
+  --color-success-bg: rgba(0, 128, 47, .1);
+  --color-success-border: rgba(0, 128, 47, .3);
+  --color-success-foreground: #00802f;
+  --color-success-dark-foreground: #00471e;
+  --color-error: #db0000;
+  --color-error-dark: #700000;
+  --color-error-light: #ffe0e0;
+  --color-error-hover: #ffe0e0;
+  --color-error-bg: rgba(219, 0, 0, .08);
+  --color-error-border: #ffe0e0;
+  --color-error-active-border: #db0000;
+  --color-error-foreground: #db0000;
+  --color-error-dark-foreground: #700000;
+  --color-error-inverse: #ffffff;
+  --color-warning: #f2b100;
+  --color-warning-dark: #573a00;
+  --color-warning-light: #fffbbd;
+  --color-warning-hover: #db9200;
+  --color-warning-bg: rgba(242, 177, 0, .1);
+  --color-warning-border: rgba(242, 177, 0, .3);
+  --color-warning-foreground: #f2b100;
+  --color-warning-dark-foreground: #573a00;
+  --color-warning-inverse: #573a00;
+  --color-surface-warning: #fffbbd;
+  --color-text-warning: #573a00;
+  --color-info: #006ce0;
+  --color-info-dark: #002a66;
+  --color-info-light: #d1f1ff;
+  --color-info-hover: #003b8f;
+  --color-info-bg: rgba(0, 108, 224, .08);
+  --color-info-border: rgba(0, 108, 224, .3);
+  --color-info-foreground: #006ce0;
+  --color-info-dark-foreground: #002a66;
+  --color-info-inverse: #ffffff;
+  --color-overlay: rgba(0, 0, 0, .5);
+  --color-shadow: rgba(0, 0, 0, .08);
+  --color-hover: rgba(0, 0, 0, .05);
+  --color-tooltip-bg: rgba(0, 0, 0, .85);
+  --color-tooltip-text: #ffffff;
+  --color-voice-purple: #8575ff;
+  --color-voice-purple-dark: #4200db;
+  --color-voice-purple-light: #8575ff;
+  --color-voice-red: #db0000;
+  --color-voice-red-dark: #700000;
+  --color-voice-amber: #f2b100;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4);
+  --color-voice-red-glow: rgba(219, 0, 0, .4);
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
+  --text-2xs: .5625rem;
+  --text-xs: .625rem;
+  --text-sm: .6875rem;
+  --text-base: .75rem;
+  --text-md: .8125rem;
+  --text-lg: .875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.125rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
+  --text-5xl: 2rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08);
+  --color-success-bg-solid: #d9ffd6;
+  --color-error-bg-solid: #ffe0e0;
+  --color-error-border-solid: #ffe0e0;
+  --color-warning-bg-solid: #fffbbd;
+  --color-warning-text: #573a00;
+  --color-info-bg-solid: #d1f1ff;
+  --color-info-bg-solid-alt: #d1f1ff;
+  --color-info-text: #002a66;
+  --color-info-text-alt: #002a66;
+  --color-emerald: #10b981;
+  --color-teal: #4ecdc4;
+  --color-code-bg: #F3F3F7;
+  --color-code-header-bg: #f1f3f5;
+  --color-code-text: #24292e;
+  --color-code-border: #e1e4e8;
+  --color-code-muted: #6a737d;
+  --color-inline-code-bg: #F3F3F7;
+  --color-inline-code-text: #24292e;
+  --color-inline-code-border: #e1e4e8;
+  --color-scrollbar-thumb: #d1d5db;
+  --color-scrollbar-track: transparent;
+  --color-graph-node-text: #333333;
+  --color-graph-node-text-dim: #7F8C8D;
+  --color-graph-edge-default: #95A5A6;
+  --color-graph-edge-cross: #E67E22;
+  --color-graph-edge-text: #666666;
+  --color-graph-edge-stroke: #ffffff;
+  --color-graph-highlight-bg: #FF6B6B;
+  --color-graph-highlight-border: #E74C3C;
+  --color-graph-search-bg: #FFD700;
+  --color-graph-search-border: #FFA500;
+  --color-graph-focus-border: #C0392B;
+  --color-graph-external-border: #95A5A6;
+  --color-graph-cat-file: #3498DB;
+  --color-graph-cat-folder: #7F8C8D;
+  --color-graph-cat-file-aggregate: #2980B9;
+  --color-graph-cat-class: #9B59B6;
+  --color-graph-cat-function: #2ECC71;
+  --color-graph-cat-method: #1ABC9C;
+  --color-graph-cat-variable: #F39C12;
+  --color-graph-cat-import: #D35400;
+  --color-graph-cat-module: #5B6ABF;
+  --color-graph-cat-concept: #E74C3C;
+  --color-graph-cat-person: #FF6B6B;
+  --color-graph-cat-org: #4ECDC4;
+  --color-graph-cat-organization: #4ECDC4;
+  --color-graph-cat-product: #A29BFE;
+  --color-graph-cat-metric: #FD79A8;
+  --color-graph-cat-location: #34495E;
+  --color-graph-cat-date: #E056A0;
+  --color-graph-cat-code: #3498DB;
+  --color-graph-cat-doc: #7F8C8D;
+  --color-graph-cat-url: #00B894;
+  --color-graph-cat-email: #6C5CE7;
+  --color-graph-cat-unknown: #BDC3C7;
+  --color-graph-rel-contains: #BDC3C7;
+  --color-graph-rel-extends: #9B59B6;
+  --color-graph-rel-implements: #3498DB;
+  --color-graph-rel-imports: #E67E22;
+  --color-graph-rel-uses: #2ECC71;
+  --color-graph-rel-calls: #27AE60;
+  --color-graph-rel-references: #F39C12;
+  --color-graph-rel-related-to: #95A5A6;
+  --color-graph-rel-works-on: #E74C3C;
+  --color-graph-rel-owns: #1ABC9C;
+  --color-graph-rel-depends-on: #E67E22;
+  --color-graph-rel-parent-of: #BDC3C7;
+  --qs-content: #ffffff;
+  --qs-main: #f9fafb;
+  --qs-primary-foreground: #1a1a1a;
+  --qs-secondary-foreground: #5e5e5e;
+  --qs-tertiary-foreground: #9ca3af;
+  --qs-placeholder-foreground: #9ca3af;
+  --qs-divider: rgba(0, 0, 0, .12);
+  --qs-default-border: rgba(0, 0, 0, .12);
+  --qs-neutral-soft: #d1d5db;
+  --qs-neutral-gray-50: #f9fafb;
+  --qs-tertiary-background: #f9fafb;
+  --qs-action-hover: rgba(0, 0, 0, .05);
+  --qs-primary-default: #4200db;
+  --qs-primary-dark: #35009e;
+  --qs-primary-light: #e8e6ff;
+  --qs-success-default: #00802f;
+  --qs-error-default: #db0000;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --react-pdf-text-layer: 1;
+  --highlight-bg-color: rgba(180, 0, 170, 1);
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1);
+  --react-pdf-annotation-layer: 1;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>");
+  --input-focus-border-color: Highlight;
+  --input-focus-outline: 1px solid Canvas;
+  --input-unfocused-border-color: transparent;
+  --input-disabled-border-color: transparent;
+  --input-hover-border-color: black;
+  --link-outline: none;
+}
+body { background: var(--color-bg); }</style>
+<meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
+<style>
+  body {
+    background: var(--color-bg);
+    margin: 0;
+    padding: 24px;
+    font-family: var(--font-sans);
+    color: var(--color-text);
+  }
+  h1 { font-size: 1.4em; margin: 0 0 4px; }
+  .subtitle { color: var(--color-text-muted); font-size: 0.85em; margin-bottom: 20px; }
+  .formula { 
+    text-align: center; 
+    padding: 12px; 
+    background: var(--color-bg-secondary); 
+    border-radius: var(--radius-md); 
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--color-text-secondary);
+  }
+  .controls {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .controls label { font-size: 0.85em; color: var(--color-text-secondary); }
+  .controls input[type=range] { width: 200px; }
+  .temp-value { 
+    font-family: var(--font-mono); font-weight: 600; 
+    color: var(--color-primary); font-size: 1.1em;
+  }
+  #chart1 { height: 350px; }
+  #chart2 { height: 300px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>Softmax with Temperature Scaling</h1>
+<p class="subtitle">P(i) = exp(yᵢ / T) / Σ exp(yⱼ / T) — How temperature affects token probability distribution</p>
+
+<div class="controls">
+  <label>Temperature (T):</label>
+  <input type="range" id="tempSlider" min="0.05" max="3" step="0.05" value="1.0">
+  <span class="temp-value" id="tempDisplay">T = 1.00</span>
+</div>
+
+<div id="chart1"></div>
+<div id="chart2"></div>
+
+<script>
+const s = getComputedStyle(document.documentElement);
+const get = v => s.getPropertyValue(v).trim();
+
+// Example logits (raw LLM outputs for 8 tokens)
+const logits = [2.0, 1.5, 0.8, 0.3, -0.2, -0.5, -1.0, -2.0];
+const tokenLabels = ['Token A', 'Token B', 'Token C', 'Token D', 'Token E', 'Token F', 'Token G', 'Token H'];
+
+function softmax(logits, T) {
+  const scaled = logits.map(y => y / T);
+  const maxVal = Math.max(...scaled);
+  const exps = scaled.map(s => Math.exp(s - maxVal));
+  const sum = exps.reduce((a, b) => a + b, 0);
+  return exps.map(e => e / sum);
+}
+
+// Chart 1: Bar chart for current temperature
+const chart1 = Highcharts.chart('chart1', {
+  chart: { type: 'column', backgroundColor: 'transparent', style: { fontFamily: get('--font-sans') } },
+  title: { text: 'Probability Distribution at Current Temperature', style: { color: get('--color-text'), fontSize: '14px', fontWeight: '600' } },
+  xAxis: {
+    categories: tokenLabels,
+    labels: { style: { color: get('--color-text-secondary') } },
+    lineColor: get('--color-border-light'),
+  },
+  yAxis: {
+    title: { text: 'Probability', style: { color: get('--color-text-muted') } },
+    labels: { style: { color: get('--color-text-secondary') }, format: '{value:.2f}' },
+    gridLineColor: get('--color-border-light'),
+    max: 1, min: 0,
+  },
+  tooltip: {
+    backgroundColor: get('--color-surface'),
+    borderColor: get('--color-border'),
+    style: { color: get('--color-text') },
+    pointFormat: 'Logit: <b>{point.logit:.2f}</b><br/>Probability: <b>{point.y:.4f}</b>',
+  },
+  plotOptions: { column: { borderRadius: 4, dataLabels: { enabled: true, format: '{y:.3f}', style: { color: get('--color-text-secondary'), fontSize: '10px' } } } },
+  series: [{ name: 'Probability', data: softmax(logits, 1.0).map((p, i) => ({ y: p, logit: logits[i] })), color: get('--color-primary') }],
+  legend: { enabled: false },
+  credits: { enabled: false },
+});
+
+// Chart 2: Line chart showing how each token's probability changes with T
+const temperatures = [];
+for (let t = 0.1; t <= 3.0; t += 0.05) temperatures.push(Math.round(t * 100) / 100);
+
+const seriesData = tokenLabels.map((label, i) => ({
+  name: `${label} (logit=${logits[i]})`,
+  data: temperatures.map(T => [T, softmax(logits, T)[i]]),
+}));
+
+const chart2 = Highcharts.chart('chart2', {
+  chart: { type: 'spline', backgroundColor: 'transparent', style: { fontFamily: get('--font-sans') } },
+  title: { text: 'Token Probabilities vs Temperature', style: { color: get('--color-text'), fontSize: '14px', fontWeight: '600' } },
+  xAxis: {
+    title: { text: 'Temperature (T)', style: { color: get('--color-text-muted') } },
+    labels: { style: { color: get('--color-text-secondary') } },
+    lineColor: get('--color-border-light'),
+    plotLines: [{ value: 1.0, color: get('--color-text-muted'), dashStyle: 'Dash', width: 1, label: { text: 'T=1', style: { color: get('--color-text-muted'), fontSize: '10px' } } }],
+  },
+  yAxis: {
+    title: { text: 'Probability', style: { color: get('--color-text-muted') } },
+    labels: { style: { color: get('--color-text-secondary') } },
+    gridLineColor: get('--color-border-light'),
+    max: 1, min: 0,
+  },
+  tooltip: {
+    backgroundColor: get('--color-surface'),
+    borderColor: get('--color-border'),
+    style: { color: get('--color-text') },
+    shared: true,
+    headerFormat: '<b>T = {point.key:.2f}</b><br/>',
+    pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.y:.4f}</b><br/>',
+  },
+  colors: [get('--color-primary'), get('--color-success'), get('--color-warning'), get('--color-error'), '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'],
+  series: seriesData,
+  legend: { itemStyle: { color: get('--color-text-secondary'), fontSize: '11px' } },
+  credits: { enabled: false },
+});
+
+// Slider interaction
+const slider = document.getElementById('tempSlider');
+const display = document.getElementById('tempDisplay');
+
+slider.addEventListener('input', function() {
+  const T = parseFloat(this.value);
+  display.textContent = `T = ${T.toFixed(2)}`;
+  const probs = softmax(logits, T);
+  chart1.series[0].setData(probs.map((p, i) => ({ y: p, logit: logits[i] })), true, { duration: 200 });
+  
+  // Update plotLine on chart2
+  chart2.xAxis[0].removePlotLine('current-t');
+  chart2.xAxis[0].addPlotLine({ id: 'current-t', value: T, color: get('--color-error'), width: 2, dashStyle: 'Solid', zIndex: 5 });
+});
+</script>
+
+</body></html>
