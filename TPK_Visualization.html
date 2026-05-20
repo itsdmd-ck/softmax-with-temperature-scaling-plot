@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html><head><style id="qw-theme">:root {
+  --color-bg: #faf9fc;
+  --color-text: #1a1a1a;
+  --color-navbar-bg: #f9f9fb;
+  --color-bg-chat-view: #fcfcfd;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f9fafb;
+  --color-bg-hover: #f3f4f6;
+  --color-surface: #f9fafb;
+  --color-surface-hover: #f3f4f6;
+  --color-surface-active: #e5e7eb;
+  --color-border: rgba(0, 0, 0, .12);
+  --color-border-light: rgba(0, 0, 0, .06);
+  --color-border-strong: #d1d5db;
+  --color-primary: #4200db;
+  --color-primary-dark: #35009e;
+  --color-primary-light: #8575ff;
+  --color-primary-bg: #e8e6ff;
+  --color-primary-hover-border: #35009e;
+  --color-nav-icon-active: #4200db;
+  --color-nav-hover-border: #4200db;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent);
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent);
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent);
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent);
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent);
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent);
+  --color-focus-ring: color-mix(in srgb, #4200db 50%, transparent);
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent);
+  --color-accent: #4200db;
+  --color-accent-foreground: #4200db;
+  --color-accent-dark: #35009e;
+  --color-accent-light: #e8e6ff;
+  --color-accent-inverse: #ffffff;
+  --color-link: #4200db;
+  --color-primary-gradient-end: #e8e6ff;
+  --color-primary-bg-solid: #e8e6ff;
+  --color-user-bubble: #F3F3F7;
+  --color-text-secondary: #5e5e5e;
+  --color-text-tertiary: #656871;
+  --color-text-muted: #9ca3af;
+  --color-text-on-primary: #ffffff;
+  --color-success: #00802f;
+  --color-success-dark: #00471e;
+  --color-success-light: #d9ffd6;
+  --color-success-hover: #005c26;
+  --color-success-bg: rgba(0, 128, 47, .1);
+  --color-success-border: rgba(0, 128, 47, .3);
+  --color-success-foreground: #00802f;
+  --color-success-dark-foreground: #00471e;
+  --color-error: #db0000;
+  --color-error-dark: #700000;
+  --color-error-light: #ffe0e0;
+  --color-error-hover: #ffe0e0;
+  --color-error-bg: rgba(219, 0, 0, .08);
+  --color-error-border: #ffe0e0;
+  --color-error-active-border: #db0000;
+  --color-error-foreground: #db0000;
+  --color-error-dark-foreground: #700000;
+  --color-error-inverse: #ffffff;
+  --color-warning: #f2b100;
+  --color-warning-dark: #573a00;
+  --color-warning-light: #fffbbd;
+  --color-warning-hover: #db9200;
+  --color-warning-bg: rgba(242, 177, 0, .1);
+  --color-warning-border: rgba(242, 177, 0, .3);
+  --color-warning-foreground: #f2b100;
+  --color-warning-dark-foreground: #573a00;
+  --color-warning-inverse: #573a00;
+  --color-surface-warning: #fffbbd;
+  --color-text-warning: #573a00;
+  --color-info: #006ce0;
+  --color-info-dark: #002a66;
+  --color-info-light: #d1f1ff;
+  --color-info-hover: #003b8f;
+  --color-info-bg: rgba(0, 108, 224, .08);
+  --color-info-border: rgba(0, 108, 224, .3);
+  --color-info-foreground: #006ce0;
+  --color-info-dark-foreground: #002a66;
+  --color-info-inverse: #ffffff;
+  --color-overlay: rgba(0, 0, 0, .5);
+  --color-shadow: rgba(0, 0, 0, .08);
+  --color-hover: rgba(0, 0, 0, .05);
+  --color-tooltip-bg: rgba(0, 0, 0, .85);
+  --color-tooltip-text: #ffffff;
+  --color-voice-purple: #8575ff;
+  --color-voice-purple-dark: #4200db;
+  --color-voice-purple-light: #8575ff;
+  --color-voice-red: #db0000;
+  --color-voice-red-dark: #700000;
+  --color-voice-amber: #f2b100;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4);
+  --color-voice-red-glow: rgba(219, 0, 0, .4);
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
+  --text-2xs: .5625rem;
+  --text-xs: .625rem;
+  --text-sm: .6875rem;
+  --text-base: .75rem;
+  --text-md: .8125rem;
+  --text-lg: .875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.125rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
+  --text-5xl: 2rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08);
+  --color-success-bg-solid: #d9ffd6;
+  --color-error-bg-solid: #ffe0e0;
+  --color-error-border-solid: #ffe0e0;
+  --color-warning-bg-solid: #fffbbd;
+  --color-warning-text: #573a00;
+  --color-info-bg-solid: #d1f1ff;
+  --color-info-bg-solid-alt: #d1f1ff;
+  --color-info-text: #002a66;
+  --color-info-text-alt: #002a66;
+  --color-emerald: #10b981;
+  --color-teal: #4ecdc4;
+  --color-code-bg: #F3F3F7;
+  --color-code-header-bg: #f1f3f5;
+  --color-code-text: #24292e;
+  --color-code-border: #e1e4e8;
+  --color-code-muted: #6a737d;
+  --color-inline-code-bg: #F3F3F7;
+  --color-inline-code-text: #24292e;
+  --color-inline-code-border: #e1e4e8;
+  --color-scrollbar-thumb: #d1d5db;
+  --color-scrollbar-track: transparent;
+  --color-graph-node-text: #333333;
+  --color-graph-node-text-dim: #7F8C8D;
+  --color-graph-edge-default: #95A5A6;
+  --color-graph-edge-cross: #E67E22;
+  --color-graph-edge-text: #666666;
+  --color-graph-edge-stroke: #ffffff;
+  --color-graph-highlight-bg: #FF6B6B;
+  --color-graph-highlight-border: #E74C3C;
+  --color-graph-search-bg: #FFD700;
+  --color-graph-search-border: #FFA500;
+  --color-graph-focus-border: #C0392B;
+  --color-graph-external-border: #95A5A6;
+  --color-graph-cat-file: #3498DB;
+  --color-graph-cat-folder: #7F8C8D;
+  --color-graph-cat-file-aggregate: #2980B9;
+  --color-graph-cat-class: #9B59B6;
+  --color-graph-cat-function: #2ECC71;
+  --color-graph-cat-method: #1ABC9C;
+  --color-graph-cat-variable: #F39C12;
+  --color-graph-cat-import: #D35400;
+  --color-graph-cat-module: #5B6ABF;
+  --color-graph-cat-concept: #E74C3C;
+  --color-graph-cat-person: #FF6B6B;
+  --color-graph-cat-org: #4ECDC4;
+  --color-graph-cat-organization: #4ECDC4;
+  --color-graph-cat-product: #A29BFE;
+  --color-graph-cat-metric: #FD79A8;
+  --color-graph-cat-location: #34495E;
+  --color-graph-cat-date: #E056A0;
+  --color-graph-cat-code: #3498DB;
+  --color-graph-cat-doc: #7F8C8D;
+  --color-graph-cat-url: #00B894;
+  --color-graph-cat-email: #6C5CE7;
+  --color-graph-cat-unknown: #BDC3C7;
+  --color-graph-rel-contains: #BDC3C7;
+  --color-graph-rel-extends: #9B59B6;
+  --color-graph-rel-implements: #3498DB;
+  --color-graph-rel-imports: #E67E22;
+  --color-graph-rel-uses: #2ECC71;
+  --color-graph-rel-calls: #27AE60;
+  --color-graph-rel-references: #F39C12;
+  --color-graph-rel-related-to: #95A5A6;
+  --color-graph-rel-works-on: #E74C3C;
+  --color-graph-rel-owns: #1ABC9C;
+  --color-graph-rel-depends-on: #E67E22;
+  --color-graph-rel-parent-of: #BDC3C7;
+  --qs-content: #ffffff;
+  --qs-main: #f9fafb;
+  --qs-primary-foreground: #1a1a1a;
+  --qs-secondary-foreground: #5e5e5e;
+  --qs-tertiary-foreground: #9ca3af;
+  --qs-placeholder-foreground: #9ca3af;
+  --qs-divider: rgba(0, 0, 0, .12);
+  --qs-default-border: rgba(0, 0, 0, .12);
+  --qs-neutral-soft: #d1d5db;
+  --qs-neutral-gray-50: #f9fafb;
+  --qs-tertiary-background: #f9fafb;
+  --qs-action-hover: rgba(0, 0, 0, .05);
+  --qs-primary-default: #4200db;
+  --qs-primary-dark: #35009e;
+  --qs-primary-light: #e8e6ff;
+  --qs-success-default: #00802f;
+  --qs-error-default: #db0000;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --react-pdf-text-layer: 1;
+  --highlight-bg-color: rgba(180, 0, 170, 1);
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1);
+  --react-pdf-annotation-layer: 1;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>");
+  --input-focus-border-color: Highlight;
+  --input-focus-outline: 1px solid Canvas;
+  --input-unfocused-border-color: transparent;
+  --input-disabled-border-color: transparent;
+  --input-hover-border-color: black;
+  --link-outline: none;
+}
+body { background: var(--color-bg); }</style>
+<meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
+<style>
+  body {
+    background: var(--color-bg);
+    margin: 0;
+    padding: 24px;
+    font-family: var(--font-sans);
+    color: var(--color-text);
+  }
+  h1 { font-size: 1.4em; margin: 0 0 4px; }
+  .subtitle { color: var(--color-text-muted); font-size: 0.85em; margin-bottom: 14px; }
+  .controls-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .controls-row label { font-size: 0.82em; color: var(--color-text-secondary); white-space: nowrap; }
+  .controls-row input[type=range] { width: 150px; }
+  .val { font-family: var(--font-mono); font-weight: 600; font-size: 0.9em; color: var(--color-primary); min-width: 60px; }
+  .logit-controls {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    margin-bottom: 16px; padding: 12px;
+    background: var(--color-bg-secondary); border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-light);
+  }
+  .logit-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .logit-item label { font-size: 0.75em; color: var(--color-text-secondary); font-weight: 500; }
+  .logit-item input[type=range] { width: 100%; }
+  .logit-val { font-family: var(--font-mono); font-size: 0.78em; font-weight: 600; color: var(--color-text); }
+  .filter-legend {
+    display: flex; gap: 16px; margin-bottom: 12px; font-size: 0.8em; color: var(--color-text-secondary);
+    align-items: center;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  #chart1 { height: 260px; }
+  #chart2 { height: 280px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>Softmax + Top-k / Top-p Sampling</h1>
+<p class="subtitle">Visualize how temperature reshapes probabilities, then how top-k and top-p filter the token pool</p>
+
+<div class="controls-row">
+  <label>Temperature (T):</label>
+  <input type="range" id="tempSlider" min="0.05" max="2.0" step="0.05" value="1.0">
+  <span class="val" id="tempDisplay">T = 1.00</span>
+</div>
+<div class="controls-row">
+  <label>Top-k:</label>
+  <input type="range" id="topkSlider" min="1" max="5" step="1" value="5">
+  <span class="val" id="topkDisplay">k = 5</span>
+  <label style="margin-left:12px;">Top-p:</label>
+  <input type="range" id="toppSlider" min="0.1" max="1.0" step="0.05" value="1.0">
+  <span class="val" id="toppDisplay">p = 1.00</span>
+</div>
+
+<div class="logit-controls" id="logitControls"></div>
+
+<div class="filter-legend">
+  <span><span class="legend-dot" style="background:var(--color-primary)"></span>Kept (passes top-k &amp; top-p)</span>
+  <span><span class="legend-dot" style="background:var(--color-border)"></span>Filtered out</span>
+</div>
+
+<div id="chart1"></div>
+<div id="chart2"></div>
+
+<script>
+const cs = getComputedStyle(document.documentElement);
+const g = v => cs.getPropertyValue(v).trim();
+
+const tokenLabels = ['Token A', 'Token B', 'Token C', 'Token D', 'Token E'];
+const activeColors = [g('--color-primary'), g('--color-success'), g('--color-warning'), g('--color-error'), '#8b5cf6'];
+const fadedColor = g('--color-border') || '#dfe1e6';
+let logits = [2.0, 1.0, 0.0, -0.5, -1.5];
+
+// Build logit sliders
+const logitContainer = document.getElementById('logitControls');
+logits.forEach((val, i) => {
+  const div = document.createElement('div');
+  div.className = 'logit-item';
+  div.innerHTML = `
+    <label style="color:${activeColors[i]}">${tokenLabels[i]}</label>
+    <input type="range" id="logit${i}" min="-5" max="5" step="0.1" value="${val}">
+    <span class="logit-val" id="logitVal${i}">y = ${val.toFixed(1)}</span>
+  `;
+  logitContainer.appendChild(div);
+});
+
+function softmax(logits, T) {
+  const scaled = logits.map(y => y / T);
+  const maxVal = Math.max(...scaled);
+  const exps = scaled.map(s => Math.exp(s - maxVal));
+  const sum = exps.reduce((a, b) => a + b, 0);
+  return exps.map(e => e / sum);
+}
+
+function applyFilters(probs, topK, topP) {
+  // Returns array of booleans: true = kept
+  const n = probs.length;
+  const indexed = probs.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p);
+  
+  const kept = new Array(n).fill(false);
+  
+  // Apply top-k first
+  let cumSum = 0;
+  for (let rank = 0; rank < topK; rank++) {
+    const idx = indexed[rank].i;
+    cumSum += indexed[rank].p;
+    kept[idx] = true;
+    // Apply top-p: stop if cumulative exceeds p
+    if (cumSum >= topP) break;
+  }
+  return kept;
+}
+
+function getFilteredProbs(probs, topK, topP) {
+  const kept = applyFilters(probs, topK, topP);
+  // Renormalize kept tokens
+  const sum = probs.reduce((s, p, i) => kept[i] ? s + p : s, 0);
+  return probs.map((p, i) => kept[i] ? p / sum : 0);
+}
+
+// Chart 1: Bar chart
+const chart1 = Highcharts.chart('chart1', {
+  chart: { type: 'column', backgroundColor: 'transparent', animation: { duration: 150 } },
+  title: { text: 'Filtered Probability Distribution (renormalized)', style: { color: g('--color-text'), fontSize: '13px', fontWeight: '600' } },
+  xAxis: { categories: tokenLabels, labels: { style: { color: g('--color-text-secondary') } }, lineColor: g('--color-border-light') },
+  yAxis: { title: { text: 'Probability', style: { color: g('--color-text-muted') } }, labels: { style: { color: g('--color-text-secondary') }, format: '{value:.2f}' }, gridLineColor: g('--color-border-light'), max: 1, min: 0 },
+  tooltip: { backgroundColor: g('--color-surface'), borderColor: g('--color-border'), style: { color: g('--color-text') }, pointFormat: 'Logit: <b>{point.logit:.1f}</b><br/>Raw prob: <b>{point.rawP:.4f}</b><br/>Filtered prob: <b>{point.y:.4f}</b><br/>Status: <b>{point.status}</b>' },
+  plotOptions: { column: { borderRadius: 4, colorByPoint: true, dataLabels: { enabled: true, format: '{y:.3f}', style: { color: g('--color-text-secondary'), fontSize: '10px' } } } },
+  series: [{ name: 'Probability', data: [] }],
+  legend: { enabled: false },
+  credits: { enabled: false },
+});
+
+// Chart 2: Line chart with filtered probabilities
+const chart2 = Highcharts.chart('chart2', {
+  chart: { type: 'spline', backgroundColor: 'transparent', animation: { duration: 150 } },
+  title: { text: 'Effective Token Probabilities vs Temperature (after top-k & top-p)', style: { color: g('--color-text'), fontSize: '13px', fontWeight: '600' } },
+  xAxis: { title: { text: 'Temperature (T)', style: { color: g('--color-text-muted') } }, labels: { style: { color: g('--color-text-secondary') } }, lineColor: g('--color-border-light'), min: 0, max: 2.0 },
+  yAxis: { title: { text: 'Probability (post-filter)', style: { color: g('--color-text-muted') } }, labels: { style: { color: g('--color-text-secondary') } }, gridLineColor: g('--color-border-light'), max: 1, min: 0 },
+  tooltip: { backgroundColor: g('--color-surface'), borderColor: g('--color-border'), shared: true, headerFormat: '<b>T = {point.key:.2f}</b><br/>', pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.y:.4f}</b><br/>' },
+  series: tokenLabels.map((label, i) => ({ name: label, data: [], color: activeColors[i] })),
+  legend: { itemStyle: { color: g('--color-text-secondary'), fontSize: '11px' } },
+  credits: { enabled: false },
+});
+
+function updateCharts() {
+  const T = parseFloat(document.getElementById('tempSlider').value);
+  const topK = parseInt(document.getElementById('topkSlider').value);
+  const topP = parseFloat(document.getElementById('toppSlider').value);
+
+  document.getElementById('tempDisplay').textContent = `T = ${T.toFixed(2)}`;
+  document.getElementById('topkDisplay').textContent = `k = ${topK}`;
+  document.getElementById('toppDisplay').textContent = `p = ${topP.toFixed(2)}`;
+
+  // Bar chart
+  const rawProbs = softmax(logits, T);
+  const kept = applyFilters(rawProbs, topK, topP);
+  const filtered = getFilteredProbs(rawProbs, topK, topP);
+
+  const barData = tokenLabels.map((_, i) => ({
+    y: filtered[i],
+    logit: logits[i],
+    rawP: rawProbs[i],
+    status: kept[i] ? 'Kept' : 'Filtered',
+    color: kept[i] ? activeColors[i] : fadedColor,
+  }));
+  chart1.series[0].setData(barData, true, { duration: 150 });
+
+  // Line chart: show effective probability across temperatures
+  const temps = [];
+  for (let t = 0.05; t <= 2.0; t += 0.03) temps.push(Math.round(t * 1000) / 1000);
+
+  tokenLabels.forEach((_, i) => {
+    const data = temps.map(t => {
+      const probs = softmax(logits, t);
+      const fp = getFilteredProbs(probs, topK, topP);
+      return [t, fp[i]];
+    });
+    chart2.series[i].setData(data, false, false);
+    chart2.series[i].update({ name: `${tokenLabels[i]} (y=${logits[i].toFixed(1)})` }, false);
+  });
+
+  // Current T marker
+  chart2.xAxis[0].removePlotLine('current-t');
+  chart2.xAxis[0].addPlotLine({ id: 'current-t', value: T, color: g('--color-error'), width: 2, dashStyle: 'Solid', zIndex: 5 });
+  chart2.redraw();
+}
+
+// Event listeners
+document.getElementById('tempSlider').addEventListener('input', updateCharts);
+document.getElementById('topkSlider').addEventListener('input', updateCharts);
+document.getElementById('toppSlider').addEventListener('input', updateCharts);
+
+for (let i = 0; i < 5; i++) {
+  document.getElementById(`logit${i}`).addEventListener('input', function() {
+    logits[i] = parseFloat(this.value);
+    document.getElementById(`logitVal${i}`).textContent = `y = ${logits[i].toFixed(1)}`;
+    updateCharts();
+  });
+}
+
+updateCharts();
+</script>
+
+</body></html>
