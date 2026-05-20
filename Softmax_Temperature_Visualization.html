@@ -229,51 +229,68 @@ body { background: var(--color-bg); }</style>
     color: var(--color-text);
   }
   h1 { font-size: 1.4em; margin: 0 0 4px; }
-  .subtitle { color: var(--color-text-muted); font-size: 0.85em; margin-bottom: 20px; }
-  .formula { 
-    text-align: center; 
-    padding: 12px; 
-    background: var(--color-bg-secondary); 
-    border-radius: var(--radius-md); 
-    margin-bottom: 20px;
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    color: var(--color-text-secondary);
-  }
+  .subtitle { color: var(--color-text-muted); font-size: 0.85em; margin-bottom: 16px; }
   .controls {
     display: flex; align-items: center; gap: 16px;
-    margin-bottom: 16px; flex-wrap: wrap;
+    margin-bottom: 12px; flex-wrap: wrap;
   }
   .controls label { font-size: 0.85em; color: var(--color-text-secondary); }
-  .controls input[type=range] { width: 200px; }
+  .controls input[type=range] { width: 180px; }
   .temp-value { 
     font-family: var(--font-mono); font-weight: 600; 
     color: var(--color-primary); font-size: 1.1em;
   }
-  #chart1 { height: 350px; }
-  #chart2 { height: 300px; margin-top: 24px; }
+  .logit-controls {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    margin-bottom: 20px; padding: 14px;
+    background: var(--color-bg-secondary); border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-light);
+  }
+  .logit-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .logit-item label { font-size: 0.78em; color: var(--color-text-secondary); font-weight: 500; }
+  .logit-item input[type=range] { width: 100%; }
+  .logit-val { font-family: var(--font-mono); font-size: 0.8em; font-weight: 600; color: var(--color-text); }
+  #chart1 { height: 280px; }
+  #chart2 { height: 280px; margin-top: 20px; }
 </style>
 </head>
 <body>
 <h1>Softmax with Temperature Scaling</h1>
-<p class="subtitle">P(i) = exp(yᵢ / T) / Σ exp(yⱼ / T) — How temperature affects token probability distribution</p>
+<p class="subtitle">P(i) = exp(yᵢ / T) / Σ exp(yⱼ / T) — Adjust logits and temperature to see the effect</p>
 
 <div class="controls">
   <label>Temperature (T):</label>
-  <input type="range" id="tempSlider" min="0.05" max="3" step="0.05" value="1.0">
+  <input type="range" id="tempSlider" min="0.05" max="2.0" step="0.05" value="1.0">
   <span class="temp-value" id="tempDisplay">T = 1.00</span>
 </div>
+
+<div class="logit-controls" id="logitControls"></div>
 
 <div id="chart1"></div>
 <div id="chart2"></div>
 
 <script>
-const s = getComputedStyle(document.documentElement);
-const get = v => s.getPropertyValue(v).trim();
+const cs = getComputedStyle(document.documentElement);
+const g = v => cs.getPropertyValue(v).trim();
 
-// Example logits (raw LLM outputs for 8 tokens)
-const logits = [2.0, 1.5, 0.8, 0.3, -0.2, -0.5, -1.0, -2.0];
-const tokenLabels = ['Token A', 'Token B', 'Token C', 'Token D', 'Token E', 'Token F', 'Token G', 'Token H'];
+const tokenLabels = ['Token A', 'Token B', 'Token C', 'Token D', 'Token E'];
+const colors = [g('--color-primary'), g('--color-success'), g('--color-warning'), g('--color-error'), '#8b5cf6'];
+let logits = [2.0, 1.0, 0.0, -0.5, -1.5];
+
+// Build logit sliders
+const logitContainer = document.getElementById('logitControls');
+logits.forEach((val, i) => {
+  const div = document.createElement('div');
+  div.className = 'logit-item';
+  div.innerHTML = `
+    <label style="color:${colors[i]}">${tokenLabels[i]}</label>
+    <input type="range" id="logit${i}" min="-5" max="5" step="0.1" value="${val}">
+    <span class="logit-val" id="logitVal${i}">y = ${val.toFixed(1)}</span>
+  `;
+  logitContainer.appendChild(div);
+});
 
 function softmax(logits, T) {
   const scaled = logits.map(y => y / T);
@@ -283,85 +300,75 @@ function softmax(logits, T) {
   return exps.map(e => e / sum);
 }
 
-// Chart 1: Bar chart for current temperature
+function buildLineData() {
+  const temps = [];
+  for (let t = 0.05; t <= 2.0; t += 0.025) temps.push(Math.round(t * 1000) / 1000);
+  return tokenLabels.map((label, i) => ({
+    name: `${label} (y=${logits[i].toFixed(1)})`,
+    data: temps.map(T => [T, softmax(logits, T)[i]]),
+    color: colors[i],
+  }));
+}
+
+// Chart 1: Bar
 const chart1 = Highcharts.chart('chart1', {
-  chart: { type: 'column', backgroundColor: 'transparent', style: { fontFamily: get('--font-sans') } },
-  title: { text: 'Probability Distribution at Current Temperature', style: { color: get('--color-text'), fontSize: '14px', fontWeight: '600' } },
-  xAxis: {
-    categories: tokenLabels,
-    labels: { style: { color: get('--color-text-secondary') } },
-    lineColor: get('--color-border-light'),
-  },
-  yAxis: {
-    title: { text: 'Probability', style: { color: get('--color-text-muted') } },
-    labels: { style: { color: get('--color-text-secondary') }, format: '{value:.2f}' },
-    gridLineColor: get('--color-border-light'),
-    max: 1, min: 0,
-  },
-  tooltip: {
-    backgroundColor: get('--color-surface'),
-    borderColor: get('--color-border'),
-    style: { color: get('--color-text') },
-    pointFormat: 'Logit: <b>{point.logit:.2f}</b><br/>Probability: <b>{point.y:.4f}</b>',
-  },
-  plotOptions: { column: { borderRadius: 4, dataLabels: { enabled: true, format: '{y:.3f}', style: { color: get('--color-text-secondary'), fontSize: '10px' } } } },
-  series: [{ name: 'Probability', data: softmax(logits, 1.0).map((p, i) => ({ y: p, logit: logits[i] })), color: get('--color-primary') }],
+  chart: { type: 'column', backgroundColor: 'transparent', animation: { duration: 150 } },
+  title: { text: 'Probability Distribution at Current Temperature', style: { color: g('--color-text'), fontSize: '13px', fontWeight: '600' } },
+  xAxis: { categories: tokenLabels, labels: { style: { color: g('--color-text-secondary') } }, lineColor: g('--color-border-light') },
+  yAxis: { title: { text: 'Probability', style: { color: g('--color-text-muted') } }, labels: { style: { color: g('--color-text-secondary') }, format: '{value:.2f}' }, gridLineColor: g('--color-border-light'), max: 1, min: 0 },
+  tooltip: { backgroundColor: g('--color-surface'), borderColor: g('--color-border'), style: { color: g('--color-text') }, pointFormat: 'Logit: <b>{point.logit:.1f}</b><br/>Prob: <b>{point.y:.4f}</b>' },
+  plotOptions: { column: { borderRadius: 4, colorByPoint: true, colors: colors, dataLabels: { enabled: true, format: '{y:.3f}', style: { color: g('--color-text-secondary'), fontSize: '11px' } } } },
+  series: [{ name: 'Probability', data: softmax(logits, 1.0).map((p, i) => ({ y: p, logit: logits[i] })) }],
   legend: { enabled: false },
   credits: { enabled: false },
 });
 
-// Chart 2: Line chart showing how each token's probability changes with T
-const temperatures = [];
-for (let t = 0.1; t <= 3.0; t += 0.05) temperatures.push(Math.round(t * 100) / 100);
-
-const seriesData = tokenLabels.map((label, i) => ({
-  name: `${label} (logit=${logits[i]})`,
-  data: temperatures.map(T => [T, softmax(logits, T)[i]]),
-}));
-
+// Chart 2: Lines
 const chart2 = Highcharts.chart('chart2', {
-  chart: { type: 'spline', backgroundColor: 'transparent', style: { fontFamily: get('--font-sans') } },
-  title: { text: 'Token Probabilities vs Temperature', style: { color: get('--color-text'), fontSize: '14px', fontWeight: '600' } },
-  xAxis: {
-    title: { text: 'Temperature (T)', style: { color: get('--color-text-muted') } },
-    labels: { style: { color: get('--color-text-secondary') } },
-    lineColor: get('--color-border-light'),
-    plotLines: [{ value: 1.0, color: get('--color-text-muted'), dashStyle: 'Dash', width: 1, label: { text: 'T=1', style: { color: get('--color-text-muted'), fontSize: '10px' } } }],
-  },
-  yAxis: {
-    title: { text: 'Probability', style: { color: get('--color-text-muted') } },
-    labels: { style: { color: get('--color-text-secondary') } },
-    gridLineColor: get('--color-border-light'),
-    max: 1, min: 0,
-  },
-  tooltip: {
-    backgroundColor: get('--color-surface'),
-    borderColor: get('--color-border'),
-    style: { color: get('--color-text') },
-    shared: true,
-    headerFormat: '<b>T = {point.key:.2f}</b><br/>',
-    pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.y:.4f}</b><br/>',
-  },
-  colors: [get('--color-primary'), get('--color-success'), get('--color-warning'), get('--color-error'), '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'],
-  series: seriesData,
-  legend: { itemStyle: { color: get('--color-text-secondary'), fontSize: '11px' } },
+  chart: { type: 'spline', backgroundColor: 'transparent', animation: { duration: 150 } },
+  title: { text: 'Token Probabilities vs Temperature', style: { color: g('--color-text'), fontSize: '13px', fontWeight: '600' } },
+  xAxis: { title: { text: 'Temperature (T)', style: { color: g('--color-text-muted') } }, labels: { style: { color: g('--color-text-secondary') } }, lineColor: g('--color-border-light'), min: 0, max: 2.0 },
+  yAxis: { title: { text: 'Probability', style: { color: g('--color-text-muted') } }, labels: { style: { color: g('--color-text-secondary') } }, gridLineColor: g('--color-border-light'), max: 1, min: 0 },
+  tooltip: { backgroundColor: g('--color-surface'), borderColor: g('--color-border'), shared: true, headerFormat: '<b>T = {point.key:.2f}</b><br/>', pointFormat: '<span style="color:{series.color}">\u25CF</span> {series.name}: <b>{point.y:.4f}</b><br/>' },
+  series: buildLineData(),
+  legend: { itemStyle: { color: g('--color-text-secondary'), fontSize: '11px' } },
   credits: { enabled: false },
 });
 
-// Slider interaction
-const slider = document.getElementById('tempSlider');
-const display = document.getElementById('tempDisplay');
+function updateCharts() {
+  const T = parseFloat(document.getElementById('tempSlider').value);
+  document.getElementById('tempDisplay').textContent = `T = ${T.toFixed(2)}`;
 
-slider.addEventListener('input', function() {
-  const T = parseFloat(this.value);
-  display.textContent = `T = ${T.toFixed(2)}`;
+  // Update bar chart
   const probs = softmax(logits, T);
-  chart1.series[0].setData(probs.map((p, i) => ({ y: p, logit: logits[i] })), true, { duration: 200 });
-  
-  // Update plotLine on chart2
+  chart1.series[0].setData(probs.map((p, i) => ({ y: p, logit: logits[i] })), true, { duration: 150 });
+
+  // Update line chart series
+  const lineData = buildLineData();
+  lineData.forEach((s, i) => {
+    chart2.series[i].setData(s.data, false, false);
+    chart2.series[i].update({ name: s.name }, false);
+  });
+  chart2.redraw();
+
+  // Plot line for current T
   chart2.xAxis[0].removePlotLine('current-t');
-  chart2.xAxis[0].addPlotLine({ id: 'current-t', value: T, color: get('--color-error'), width: 2, dashStyle: 'Solid', zIndex: 5 });
-});
+  chart2.xAxis[0].addPlotLine({ id: 'current-t', value: T, color: g('--color-error'), width: 2, dashStyle: 'Solid', zIndex: 5 });
+}
+
+// Event listeners
+document.getElementById('tempSlider').addEventListener('input', updateCharts);
+
+for (let i = 0; i < 5; i++) {
+  document.getElementById(`logit${i}`).addEventListener('input', function() {
+    logits[i] = parseFloat(this.value);
+    document.getElementById(`logitVal${i}`).textContent = `y = ${logits[i].toFixed(1)}`;
+    updateCharts();
+  });
+}
+
+// Initial plot line
+updateCharts();
 </script>
 
 </body></html>
